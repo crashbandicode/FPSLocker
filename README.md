@@ -2,24 +2,56 @@
 
 Set game FPS and display refresh rates on Nintendo Switch. This fork also remembers each monitor's refresh-rate preferences and display-warning acceptance.
 
-**Matched releases:** [FPSLocker 3.5.0-monitor.1](https://git.syntaxbyexample.com/intpa/FPSLocker/releases/tag/3.5.0-monitor.1) + [SaltyNX 2.1.3-monitor.1](https://git.syntaxbyexample.com/intpa/SaltyNX/releases/tag/2.1.3-monitor.1).
+## Current release
 
-**Hardware tested:** the operator reported successful use on an Erista Switch 1 / Smash Ultimate 13.0.5 setup at 120 Hz / 60 FPS on 2026-10-27. [Test record and fork provenance](docs/FORK.md).
+**FPSLocker 3.5.0-monitor.1** (2026-10-27) for players saving refresh rates on a docked display. [Download](https://git.syntaxbyexample.com/intpa/FPSLocker/releases/tag/3.5.0-monitor.1).
 
-## Setup
+This fork of [FPSLocker 3.5.0](https://github.com/masagrator/FPSLocker) saves manual refresh rates and warning acceptance per display.
 
-| Component | Requirement |
+### What you need
+
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware (SaltyNX minimum) | [10.0.0 or newer](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Atmosphère | [latest](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up a failed module load. |
+| SaltyNX | [2.1.3-monitor.1](https://git.syntaxbyexample.com/intpa/SaltyNX/releases/tag/2.1.3-monitor.1) | — | — |
+| Overlay menu | [Ultrahand for Tesla](https://github.com/ppkantorski/Ultrahand-Overlay/releases/latest) | — | — |
+
+### Install
+
+1. Exit the game and overlay. Back up existing copies of the files listed below.
+2. Open `FPSLocker-3.5.0-monitor.1-sd.zip` and merge its runtime files into the SD root. Keep `README.txt`, `manifest.json` and `SHA256SUMS.txt` on your computer. The loose `FPSLocker.ovl` is an alternative to the ZIP.
+3. Check the destination:
+   - `sd:/switch/.overlays/FPSLocker.ovl`
+4. Install the matching [SaltyNX 2.1.3-monitor.1](https://git.syntaxbyexample.com/intpa/SaltyNX/releases/tag/2.1.3-monitor.1) and reboot.
+5. In FPSLocker, turn off Docked Display Sync and choose your preferred refresh rate once.
+
+**Update** — Replace only the listed files. Keep settings, exclusions, flags, clock profiles and other plugins.
+
+**Uninstall** — Restore the backed-up files, or remove the listed files if newly installed. Reboot.
+
+### What changed
+
+| Change | Guide |
 | --- | --- |
-| Custom firmware | [Atmosphère](https://github.com/Atmosphere-NX/Atmosphere/releases) |
-| Game/display hooks | Matching SaltyNX release above |
-| Overlay menu | [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay/releases) / Tesla environment |
-| Performance | Adequate clocks for the chosen FPS; an overclocking toolset may be needed, especially docked |
-| Docked display support | [sys-dock](https://git.syntaxbyexample.com/intpa/sys-dock) for OLED 120-Hz support and horizontal-line fixes; follow its configuration guide |
+| Saves refresh rates separately for each monitor and resolution. | [Display preferences](https://git.syntaxbyexample.com/intpa/FPSLocker/src/tag/3.5.0-monitor.1/docs/FORK.md) |
+| Remembers accepted display warnings and prompts again for a new monitor. | [Display preferences](https://git.syntaxbyexample.com/intpa/FPSLocker/src/tag/3.5.0-monitor.1/docs/FORK.md) |
+| Preserves other settings and reports failed changes. | [Display preferences](https://git.syntaxbyexample.com/intpa/FPSLocker/src/tag/3.5.0-monitor.1/docs/FORK.md) |
 
-Copy `FPSLocker.ovl` to `sdmc:/switch/.overlays/`. Install the matching SaltyNX runtime and reboot after updating it. Keep existing settings, exclusions and plugins. For a fresh environment, see the [upstream setup guide](https://gist.github.com/masagrator/65fcbd5ad09243399268d145aaab899b).
+### Tested on
 
-> [!WARNING]
-> Combining FPSLocker with 60-FPS cheats/mods can cause compatibility issues and crashes. Use one FPS-control method.
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Matched pair, Erista Switch, 120 Hz display and 60 FPS game | Yes | No |
+| Saves refresh rates separately for each monitor and resolution. | No | No |
+| Remembers accepted display warnings and prompts again for a new monitor. | No | No |
+| Preserves other settings and reports failed changes. | No | No |
+
+“No” means the release records no separate test for that feature.
+
+### Known limits
+
+Individual monitor, resolution and reconnect cases have no separate console result. Use one FPS-control method. Docked OLED 120 Hz also needs [sys-dock](https://github.com/masagrator/sys-dock/releases/latest). [Display preferences](https://git.syntaxbyexample.com/intpa/FPSLocker/src/tag/3.5.0-monitor.1/docs/FORK.md).
 
 ## Usage
 
